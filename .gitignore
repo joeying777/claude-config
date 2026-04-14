@@ -1,0 +1,25 @@
+# 敏感配置（含 token，不能公开）
+mcp.json
+
+# 对话与会话历史
+history.jsonl
+sessions/
+session-env/
+file-history/
+
+# 缓存与临时文件
+cache/
+paste-cache/
+shell-snapshots/
+telemetry/
+stats-cache.json
+downloads/
+
+# 备份文件
+backups/
+
+# 个人记忆（私人内容）
+projects/
+
+# 插件市场（体积大，可按需安装）
+plugins/

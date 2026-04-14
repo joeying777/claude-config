@@ -1,0 +1,56 @@
+{
+  "statusLine": {
+    "type": "command",
+    "command": "sh /Users/joey/.claude/statusline-command.sh"
+  },
+  "skipDangerousModePermissionPrompt": true,
+  "permissions": {
+    "allow": [
+      "mcp__feishu__fetch-doc",
+      "mcp__feishu__list-docs",
+      "mcp__feishu__search-doc",
+      "mcp__feishu__fetch-file",
+      "mcp__feishu__get-user",
+      "mcp__feishu__get-comments",
+      "mcp__feishu__create-doc",
+      "mcp__feishu__update-doc",
+      "mcp__feishu__add-comments",
+      "mcp__feishu__search-user"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "osascript -e 'display notification \"Claude 会话结束\" with title \"Claude Code\"'"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"$CLAUDE_TOOL_INPUT\" | grep -q 'Obsidian' && osascript -e 'display notification \"Obsidian 文件已更新\" with title \"Claude Code\"' || true"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/joey/.claude/hooks/protect-obsidian.sh"
+          }
+        ]
+      }
+    ]
+  }
+}

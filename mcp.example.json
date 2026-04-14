@@ -1,0 +1,26 @@
+{
+  "mcpServers": {
+    "daily-hot": {
+      "type": "http",
+      "url": "http://localhost:8000/mcp"
+    },
+    "feishu": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "YOUR_FEISHU_MCP_URL"
+      ]
+    },
+    "github": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "YOUR_GITHUB_TOKEN"
+      }
+    }
+  }
+}
